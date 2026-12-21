@@ -35,20 +35,34 @@
   function setField(element, record) {
     const value = fieldValue(record, element.dataset.field);
     if (element.dataset.fieldType === "gallery-cover") {
-      const cover = value || (fieldValue(record, element.dataset.galleryField) || [])[0];
-      const images = [cover, ...(fieldValue(record, element.dataset.galleryField) || [])]
+      const galleryValue = fieldValue(record, element.dataset.galleryField);
+      const gallery = Array.isArray(value)
+        ? value
+        : Array.isArray(galleryValue) ? galleryValue : [];
+      const enabled = !element.dataset.enabledField || fieldValue(record, element.dataset.enabledField) === true;
+      const cover = (Array.isArray(value) ? gallery[0] : value) || gallery[0];
+      const images = [cover, ...gallery]
         .filter((src, index, sources) => typeof src === "string" && src && sources.indexOf(src) === index);
       const image = element.querySelector("img");
-      if (!cover || !image) {
+      if (!enabled || !cover || !image) {
         element.hidden = true;
+        const section = element.closest("[data-project-gallery]");
+        if (section) {
+          section.hidden = true;
+        }
         return;
       }
 
       image.src = cover;
       image.alt = record.title || "";
       element.dataset.galleryImages = JSON.stringify(images);
-      element.setAttribute("aria-label", `View ${images.length} images for ${record.title || "this section"}`);
+      const galleryTitle = record.title || "this section";
+      element.setAttribute("aria-label", `View ${images.length} images for ${galleryTitle}`);
       element.hidden = false;
+      const section = element.closest("[data-project-gallery]");
+      if (section) {
+        section.hidden = false;
+      }
       return;
     }
 

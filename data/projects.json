@@ -649,5 +649,135 @@
     ],
     "galleryEnabled": false,
     "gallery": []
+  },
+  {
+    "slug": "custom-pcbs",
+    "title": "Custom PCBs",
+    "summary": "A collection of custom PCBs I designed and assembled",
+    "tagline": "A basic LED flasher, a custom RPi Pico 2, and a digital Theremin",
+    "client": "Class Project",
+    "projectType": "past-projects",
+    "projectTypeLabel": "Past Projects",
+    "featured": true,
+    "roughDate": "Sun Dec 21 2026 00:00:00 GMT+0000 (Coordinated Universal Time)",
+    "thumbnail": "images/FinalProduct1.JPG",
+    "heroImage": "assets/cms/header.JPG",
+    "sections": [
+      {
+        "enabled": false,
+        "title": "LED Flasher",
+        "text": "<p id=\"\">ATLAS aims to decrease barriers to long-exposure astrophotography by providing a low-cost star tracking system for under $250. Designed to compensate for Earth’s rotation, the system features a versatile mount designed for cameras, but adaptable to telescopes. Designed to be manufacturable completely on a 3D Printer, but optionally on a hobbyist CNC&nbsp;router, or even a manual mill.</p><p id=\"\">‍</p><p id=\"\">ATLAS&nbsp;was designed by a 5-person team over an 8-week scrum-style workflow where we exercised iterative and agile design practices.</p><p id=\"\">‍</p><p id=\"\">In order to smoothly track the stars, it’s crucial to be able to make miniscule movements at an extremely slow rate. To accomplish this, I lead the creation of a Cycloidal Drive: An unconventional type of ‘gearbox’ that can provide high gear reductions inline with a shaft, at extremely high precision and with very small amounts of backlash if designed properly.</p>",
+        "thumbnail": "assets/cms/header.JPEG",
+        "media": [
+          "assets/cms/header.JPEG",
+          "assets/cms/pic01.jpg"
+        ]
+      },
+      {
+        "enabled": false,
+        "title": "Custom RPi Pico 2",
+        "text": "<p id=\"\">The drive works by turning a flower-shaped ‘gear’ eccentrically, causing it to walk around, meshing with an outer circle of pins, and turning an internal ring of pins. There is conventionally one more pin than there are lobes, which creates a gear ratio of 1:[# lobes]. </p><p id=\"\">‍</p><p id=\"\">For our purposes, I took into account a number of factors. First, the earth rotates at a rate of 0.025 degrees per minute. It's necessary to follow this rotation very closely, to ensure that the star you're interested in stays perfectly centered for long exposure photography. These factors ultimately led me to choose a 180:1 gear reduction, which gives us a rotation rate of 0.01 degrees per step on the stepper motor. We chose to accomplish this ratio through a two-stage reduction. By using a 10:1 drive, inline with an 18:1, we could achieve extremely accurate results without too much additional mechanical complexity.</p>",
+        "thumbnail": "assets/cms/Exploded-View.png",
+        "media": [
+          "assets/cms/Exploded-View.png",
+          "assets/cms/Full-Assembly(1).png"
+        ]
+      },
+      {
+        "enabled": false,
+        "title": "Theremin",
+        "text": "<p id=\"\">Prototyping was initially done on Prusa MK3 FDM printers to create a final product that would be manufacturable by a decently-equipped hobbyist. A complete two-stage drive could be completed in a matter of hours, and produced a shockingly robust system.</p><p id=\"\">‍</p><p id=\"\">I also manufactured a 1/4\" 6061 Aluminum assembly to validate this aspect of my DFM. The plates were milled on a fixture plate using a MILLPWR&nbsp;G2 2.5 Axis CNC&nbsp;system, and are (carefully) press-fit together using COTS&nbsp;1/4\" dowel pins and bushings.</p>",
+        "thumbnail": "assets/cms/IMG_0157.JPEG",
+        "media": [
+          "assets/cms/IMG_0157.JPEG",
+          "assets/cms/IMG_0143.JPEG",
+          "assets/cms/imgonline-com-ua-CompressToSize-lJl3IG4clgiGQ0vk.jpg",
+          "assets/cms/IMG_9903.JPEG",
+          "assets/cms/IMG_9933(1).JPEG",
+          "assets/cms/_MG_9538.JPG",
+          "assets/cms/ProtoCycloid.JPG"
+        ]
+      },
+      {
+        "enabled": true,
+        "title": "In Progress!",
+        "text": "<p>Check back soon for more information!</p>",
+        "thumbnail": "",
+        "media": []
+      }
+    ],
+    "galleryEnabled": false,
+    "gallery": []
+  },
+  {
+    "slug": "fly-cutter",
+    "title": "Fly Cutter",
+    "summary": "A custom R8 taper mounted fly cutter I designed and manufactured by hand. Built for my machining workflow.",
+    "tagline": "To get those buttery smooth surface finishes I yearn for.",
+    "client": "Class Project",
+    "projectType": "past-projects",
+    "projectTypeLabel": "Past Projects",
+    "featured": true,
+    "roughDate": "Sun Dec 20 2026 00:00:00 GMT+0000 (Coordinated Universal Time)",
+    "thumbnail": "assets/cms/FlyCutSquare.JPEG",
+    "heroImage": "assets/cms/FlyCutHero.png",
+    "sections": [
+      {
+        "enabled": true,
+        "title": "Design & Planning",
+        "text": "<p id=\"\">This project started with a large piece of round bar with a mitered cut on the end, leftover from a previous Olin Student. He had intended for it to be a fly cutter, so I continued with his original idea and turned it into one. It consists of a standard R8 taper, and a 3.45” diameter body. On the body, there’s a mounting pocket for a standard ⅝” round carbide insert, as well as a slot where a square ½” carbide insert holder or ground HSS tool, can be inserted and clamped down. I designed for this flexibility to allow for standard use with the round insert, giving both strength and good finishes, while allowing another insert geometry for flat knurling, internal corners, or a custom ground tool. The two primary technical challenges for me to push my boundaries with this project were: 1. I wanted to heat-treat it for longevity, as it’s made out of 4140 steel, and 2. Machining the shank to the R8 taper spec precisely, toolpost grinding parts of the taper to size. I divided the machining into 6 major setups, and prepared a drawing for each stage of the process. This proved to be extremely effective, and the drawings allowed me to machine quickly without a ton of extra math.</p>",
+        "thumbnail": "assets/cms/Fly Cutter Drawing6.png",
+        "media": [
+          "assets/cms/Fly Cutter Drawing1.png",
+          "assets/cms/Fly Cutter Drawing2.png",
+          "assets/cms/Fly Cutter Drawing3.png",
+          "assets/cms/Fly Cutter Drawing4.png",
+          "assets/cms/Fly Cutter Drawing5.png",
+          "assets/cms/Fly Cutter Drawing6.png"
+        ]
+      },
+      {
+        "enabled": true,
+        "title": "Tool Body",
+        "text": "<p id=\"\">To begin, I needed to freshly machine the angled face, as well as machine the slot/relief in the top. To do this, I used the Kurt angle vise jaws, which use pins to set a precise angle. This worked brilliantly, as angle blocks/sine bars were all too tall for a rigid setup. I’m also really happy with the surface finishes I got, I was able to get really clean results, and even chamfer the edges. My next operation was a quick one, I turned the rust off of the OD, as well as faced a bit of the angled edge flat. This then allowed me to mount it in the rotary table on the mill, so I could index to my slot, as well as to my 22.5deg offset insert pocket. At this stage, after tramming the rotary table, then my part, then the angle of my part, I was able to drill/tap/chamfer the holes for the sliding tool. Then, I indexed to the angle of my insert pocket, and began roughing it out with a ½” carbide end mill. We didn’t have a ⅝” carbide, so I got as much material out as I could before switching to a HSS one. There was a bit of chatter, since I was feeding hesitantly, but the pocket turned out okay. I then drilled/tapped a #10-32 hole for the insert screw, however I think I got the dimension of the center of my hole wrong, as it ended up extremely close to the edge of the material. I’m concerned about the material strength here, but we will see. NOTE: After testing, the edge appears to have held up! I’m concerned about fatigue, but for now, it seems solid.</p>",
+        "thumbnail": "assets/cms/IMG_3483.JPEG",
+        "media": [
+          "assets/cms/IMG_3469.JPEG",
+          "assets/cms/IMG_3453.JPEG",
+          "assets/cms/IMG_3489.JPEG",
+          "assets/cms/IMG_3483.JPEG"
+        ]
+      },
+      {
+        "enabled": true,
+        "title": "Shank & Taper",
+        "text": "<p id=\"\">Next, came the bulk of the material removal: turning the taper. After mounting it in the 4-jaw, I began taking it down, experimenting with different feeds/speeds. It was slow going overall, but that gave me a lot of time to find the ideal settings for the final pass. This was hindered a bit by having a worn insert, but I still got a lot out of it. As I approached the end, I became extremely careful about checking the diameters, which was maybe unnecessary as this was a roughing stage, but seems like it paid off. Also in this stage, I learned how to dial in the compound off of the tailstock, using a dial indicator to see how much radial movement I had after moving the compound a certain amount, which was easier than I thought! Using the compound was nerve-wracking, but in the end I even somehow got an okay finish with it. Also in this setup, sorta partway through, I drilled/tapped/chamfered the 7/16-20 hole for the drawbar. I did this midway, so that any warpage from removing that much internal material was machined away by the end. I also put this in the mill for a brief operation to add the keyway, but this was quick (although it used a weird setup). I also used another weird setup with a collet block and the Kurt angle vise jaws (again) to engrave a quick maker's mark on the slot boss.</p>",
+        "thumbnail": "assets/cms/IMG_3520.JPEG",
+        "media": [
+          "assets/cms/IMG_3513.JPEG",
+          "assets/cms/IMG_3516.JPEG",
+          "assets/cms/IMG_3520.JPEG",
+          "assets/cms/IMG_3527.JPEG",
+          "assets/cms/IMG_3540.JPEG",
+          "assets/cms/IMG_3553.JPEG"
+        ]
+      },
+      {
+        "enabled": true,
+        "title": "Heat-Treat & Reflection",
+        "text": "<p>Second-to-last, it was into the heat-treat. I austenitized at 845C for 2hrs, then quenched in Quenchall, before tempering at 480C for 2hrs (accidentally left it in for 6 oops). This seemed to produce good results, but it required a lot of elbow-grease with the scotchbrite to clean off most of the burned-oil coating. It also left a slightly wrinkly texture in a few places, although it’s purely aesthetic. Finally, it was time for the toolpost grinding. I initially planned to do the OD of the shank, as well as the tapered portion itself. The shank had warped a bit, meaning I couldn’t dial in to both the taper and shank with the 4-jaw, so I found a happy middle ground where both surfaces were within 0.020” runout (the extra material I had left on for grinding,) but unfortunately toolpost grinder didn’t quite have the clearance to get in to the taper. Had I known this, I would’ve likely dialed in for just the shank, allowing it to be more centered relative to the connecting areas, but oh well. Toolpost grinding was chill, but EXTREMELY slow. Going forward, for smaller parts, I would leave closer to 0.010” extra on, simply for efficiency. I’m very glad to know we have this capability at the Olin Shop, however, and I will likely find a use for it in the future.</p><p>‍</p><p>Initial testing with the flycutter is promising. While I was fitting it to the mill, Coby helped me realize that the keyway wasn’t long enough, and after extending it with high-speed and a ⅛” carbide end mill, it seemed to fit up okay. I also used the dry-erase marker technique to check the taper match, and while it’s not perfect, there’s contact all around, so I’m not super concerned about it. At least with the tool-holder I made for a triangular carbide insert, I was having inconsistent results, leaving a weird finish with horizontal lines that almost felt like chatter, but not quite. I found that with low speed and low feed, this went away a bit, but more testing will have to be done. TBD on the testing with the round inserts, as they arrived after the shop closed.</p>",
+        "thumbnail": "assets/cms/IMG_3637.JPEG",
+        "media": [
+          "assets/cms/IMG_3554.JPEG",
+          "assets/cms/IMG_3574.JPEG",
+          "assets/cms/IMG_3564.JPEG",
+          "assets/cms/IMG_3583.JPEG",
+          "assets/cms/IMG_3637.JPEG",
+          "assets/cms/IMG_3611.JPEG"
+        ]
+      }
+    ],
+    "galleryEnabled": false,
+    "gallery": []
   }
 ]

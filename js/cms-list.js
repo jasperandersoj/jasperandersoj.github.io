@@ -75,6 +75,23 @@
     });
   }
 
+  function orderRecords(records, list) {
+    const order = list.dataset.sortOrder;
+    if (!order) {
+      return records;
+    }
+
+    const ranks = new Map(order.split(",").map((slug, index) => [slug.trim(), index]));
+    return records
+      .map((record, index) => ({ record, index }))
+      .sort((a, b) => {
+        const aRank = ranks.has(a.record.slug) ? ranks.get(a.record.slug) : Number.MAX_SAFE_INTEGER;
+        const bRank = ranks.has(b.record.slug) ? ranks.get(b.record.slug) : Number.MAX_SAFE_INTEGER;
+        return aRank - bRank || a.index - b.index;
+      })
+      .map(({ record }) => record);
+  }
+
   async function renderList(list) {
     const items = list.querySelector(".w-dyn-items");
     const empty = list.querySelector("[data-cms-empty]");
@@ -90,7 +107,7 @@
     }
 
     try {
-      const records = filterRecords(await loadRecords(list.dataset.json), list);
+      const records = orderRecords(filterRecords(await loadRecords(list.dataset.json), list), list);
       if (records.length === 0) {
         if (empty) {
           empty.style.display = "";
