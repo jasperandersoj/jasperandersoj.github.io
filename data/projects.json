@@ -414,7 +414,7 @@
   {
     "slug": "photography",
     "title": "Photography",
-    "summary": "Documentation for where I've been, experimentation with film development, and a trip into the world of camera repair. Something I do on the side.",
+    "summary": "Documentation for where I've been, experimentation with film development, and a trip into the world of camera repair.",
     "tagline": "Photos, film, development, and cameras.",
     "client": "Hobby",
     "projectType": "hobbies",
@@ -660,46 +660,48 @@
     "projectTypeLabel": "Past Projects",
     "featured": true,
     "roughDate": "Sun Dec 21 2026 00:00:00 GMT+0000 (Coordinated Universal Time)",
-    "thumbnail": "images/FinalProduct1.JPG",
-    "heroImage": "assets/cms/header.JPG",
+    "thumbnail": "assets/cms/IMG_3642.JPEG",
+    "heroImage": "assets/cms/Theremin PCB.png",
     "sections": [
       {
-        "enabled": false,
+        "enabled": true,
         "title": "LED Flasher",
-        "text": "<p id=\"\">ATLAS aims to decrease barriers to long-exposure astrophotography by providing a low-cost star tracking system for under $250. Designed to compensate for Earth’s rotation, the system features a versatile mount designed for cameras, but adaptable to telescopes. Designed to be manufacturable completely on a 3D Printer, but optionally on a hobbyist CNC&nbsp;router, or even a manual mill.</p><p id=\"\">‍</p><p id=\"\">ATLAS&nbsp;was designed by a 5-person team over an 8-week scrum-style workflow where we exercised iterative and agile design practices.</p><p id=\"\">‍</p><p id=\"\">In order to smoothly track the stars, it’s crucial to be able to make miniscule movements at an extremely slow rate. To accomplish this, I lead the creation of a Cycloidal Drive: An unconventional type of ‘gearbox’ that can provide high gear reductions inline with a shaft, at extremely high precision and with very small amounts of backlash if designed properly.</p>",
-        "thumbnail": "assets/cms/header.JPEG",
+        "text": "<p id=\"\">For my first PCB design project, I was tasked with designing a circuit & board that could flash an LED with a 1s period, allowing a tolerance of ±10%. Specifically, it had to run off of 5V, from a standard USB A port, it must be a two-layer board, and its area should be as small as possible.The structure of my circuit consists of two primary portions: the voltage regulation, and the hysteretic oscillator. The voltage regulator steps the USB’s 5V input into a 3.3V signal that’s more appropriate for the LED selected. The hysteretic oscillator in turn takes this 3.3V signal, and through an op-amp, produces a 1Hz square wave, used to drive the LED with a nominal 1s period. Notably, the rails of the op-amp are driven at the full 3.3V, however a voltage divider is applied to reduce the noninverting input of the op-amp to 1.65V.</p><p id=\"\">‍ </p><p id=\"\">In order to validate these design choices against the tolerance requirements, I chose to use an LTspice model to perform a corner analysis of the oscillator circuit. The linear regulator was neglected in this simplified model, as well as the bulk and bypass capacitors for both the linear regulator and the op-amp. The LTspice op-amp model UniversalOpAmp2 was selected for its ability to represent nonidealities based on the true component’s datasheet, and a customized LED model was applied to the LED based on manufacturer parameters. Given 9 components with known tolerance ranges, 512 corner cases were considered, as well as one nominal case, consisting of the ‘advertised value’ of each component. </p><p id=\"\">‍ </p><p id=\"\">As seen below (with the PCB design), the results are firmly bounded within the tolerance. Specifically, the period was maximized at a value of 1.05s, whereas it was minimized at 0.909s. Thankfully within the tolerance required. If I were to do this project again, most of my changes would be in terms of my PCB design. I would do a 3.3V power pour on the top layer, in addition to the GND layer pour I did as well. In addition to this, I would use one GND via for each GND pad, rather than using extended traces to share them between pads.</p>",
+        "thumbnail": "assets/cms/HystOscAnalysis.png",
         "media": [
-          "assets/cms/header.JPEG",
-          "assets/cms/pic01.jpg"
-        ]
-      },
-      {
-        "enabled": false,
-        "title": "Custom RPi Pico 2",
-        "text": "<p id=\"\">The drive works by turning a flower-shaped ‘gear’ eccentrically, causing it to walk around, meshing with an outer circle of pins, and turning an internal ring of pins. There is conventionally one more pin than there are lobes, which creates a gear ratio of 1:[# lobes]. </p><p id=\"\">‍</p><p id=\"\">For our purposes, I took into account a number of factors. First, the earth rotates at a rate of 0.025 degrees per minute. It's necessary to follow this rotation very closely, to ensure that the star you're interested in stays perfectly centered for long exposure photography. These factors ultimately led me to choose a 180:1 gear reduction, which gives us a rotation rate of 0.01 degrees per step on the stepper motor. We chose to accomplish this ratio through a two-stage reduction. By using a 10:1 drive, inline with an 18:1, we could achieve extremely accurate results without too much additional mechanical complexity.</p>",
-        "thumbnail": "assets/cms/Exploded-View.png",
-        "media": [
-          "assets/cms/Exploded-View.png",
-          "assets/cms/Full-Assembly(1).png"
-        ]
-      },
-      {
-        "enabled": false,
-        "title": "Theremin",
-        "text": "<p id=\"\">Prototyping was initially done on Prusa MK3 FDM printers to create a final product that would be manufacturable by a decently-equipped hobbyist. A complete two-stage drive could be completed in a matter of hours, and produced a shockingly robust system.</p><p id=\"\">‍</p><p id=\"\">I also manufactured a 1/4\" 6061 Aluminum assembly to validate this aspect of my DFM. The plates were milled on a fixture plate using a MILLPWR&nbsp;G2 2.5 Axis CNC&nbsp;system, and are (carefully) press-fit together using COTS&nbsp;1/4\" dowel pins and bushings.</p>",
-        "thumbnail": "assets/cms/IMG_0157.JPEG",
-        "media": [
-          "assets/cms/IMG_0157.JPEG",
-          "assets/cms/IMG_0143.JPEG",
-          "assets/cms/imgonline-com-ua-CompressToSize-lJl3IG4clgiGQ0vk.jpg",
-          "assets/cms/IMG_9903.JPEG",
-          "assets/cms/IMG_9933(1).JPEG",
-          "assets/cms/_MG_9538.JPG",
-          "assets/cms/ProtoCycloid.JPG"
+          "assets/cms/HystOscAnalysis.png",
+          "assets/cms/MP1Schem.png",
+          "assets/cms/PCB MP1.png"
         ]
       },
       {
         "enabled": true,
+        "title": "Custom RPi Pico 2",
+        "text": "<p id=\"\">For this project, I was to design a Raspberry Pi Pico 2 clone board, starting from an existing schematic based on the RP2354A microcontroller. After design and tapeout, I had to get the board manufactured and then assemble it myself in-house. The initial schematic is very similar to the RPi reference design, just with a few reordered GPIO pins to reduce crossings, and with a few components changed to fit the Olin component library.</p><p id=\"\">‍</p><p id=\"\">My design went through a few iterations, as I got more familiar with the connections that different components had. Especially underneath the QFN, via-ing under a few power traces was inevitable to connect the 1.1V rails. Another major design preference I had was to keep the RESET and BOOT buttons together at one end of the board. This required two undesirable crossings, but they were mostly for GPIO traces, so they shouldn’t infringe on function too much. I also wanted the board to mount cleanly to a breadboard, so the headers are spaced apart to match a 100 mil grid. While this certainly isn’t the smallest possible design, I was able to keep decoupling caps close, while still not having too much trouble with the fanout.</p><p id=\"\">‍ </p><p id=\"\">Assembly and testing were fairly straightforward. I was concerned I might have to drag-solder to ensure unbridged connections to the QFN, but the connections came out of the reflow oven cleanly. I quickly got a test Blink script up and running through the Arduino IDE, but later for fun I was able to remake the script using Ladder Logic in OpenPLC.</p>",
+        "thumbnail": "assets/cms/MP3 PCB.png",
+        "media": [
+          "assets/cms/MP3 PCB.png",
+          "assets/cms/0052.jpg"
+        ]
+      },
+      {
+        "enabled": true,
+        "title": "Theremin",
+        "text": "<p id=\"\">For this project, my partner and I had a goal to create a digital version of a Theremin, a touchless instrument primarily consisting of two antennas. The distance of the user’s hands from each of these antennas determine either the pitch or volume of the output audio waveform, allowing for uniquely haunting and ghostly tunes to be played. For the design phase of this project, we started with a strong outline for our desired outcome, analyzed the means by which the actual analog Theremin system accomplishes this, and then worked backwards to see what would be an effective approach for our implementation. We started with the aforementioned RP2354A microcontroller system as a base for simplicity, and began to work out from there. We also broke the PCB into two parts: a main control board, and two breakout boards that held a horizontal (pitch) or vertical (volume) antenna each. These boards are connected with an F-type Coax connector, and each antenna is a ⅜” brass rod, threading into a custom machined mount.</p><p id=\"\">‍</p><p id=\"\">For the hand sensing, the actual theremin uses your hand and the antenna as a two-plate capacitor system within an LC circuit. This produces a high-frequency signal that’s then heterodyned with another standard high frequency, reducing both to a frequency that lies within the audible range. We began using this approach, designing an LC circuit, but after studying the frequencies we’d be working with, and the huge impact of component tolerances, we decided to pivot to a capacitance-sensing IC that fit our predicted capacitance values: the FDC1004.</p><p id=\"\">‍</p><p id=\"\">In terms of our audio circuit design, we chose to do our audio processing onboard the RP2354A, then pass the signal to the PCM5102 DAC, which would finally output to the audio jack. We chose to do this because we sought to use the 1040310811 microSD card socket as a storage medium for MIDI files. This would allow us to output audio as a direct waveform, or as another instrument. </p><p id=\"\">‍</p><p id=\"\">For the most part, PCB assembly went smoothly. We did have to clean and reapply solder paste a couple of times to make sure all of our pads had enough paste on them to reflow correctly. Component placement went well, but on the first test of our board no power was going through it. We quickly unplugged it and checked for bridges under a microscope. We found bridges connecting the 5V and GND pads of the USB connector, along with some bridges on the DAC. We're fairly confident the DAC bridges weren't the main cause of the short, but we fixed them anyway. On the second test everything went smoothly, and the board showed up in the computer's filesystem.</p> <br><a href='https://github.com/Dh-Van/Theremin'>Link to Project Github</a>",
+        "thumbnail": "assets/cms/IMG_3642.JPEG",
+        "media": [
+          "assets/cms/IMG_3642.JPEG",
+          "assets/cms/IMG_3641.JPEG",
+          "assets/cms/Theremin PCB.png",
+          "assets/cms/ThereminModel.png",
+          "assets/cms/microcontroller.svg",
+          "assets/cms/input.svg",
+          "assets/cms/theremin.svg",
+          "assets/cms/IMG_3640.JPEG"
+        ]
+      },
+      {
+        "enabled": false,
         "title": "In Progress!",
         "text": "<p>Check back soon for more information!</p>",
         "thumbnail": "",
